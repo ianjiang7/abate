@@ -15,10 +15,10 @@
     background: radial-gradient(1800px 1400px at 50% 0%, #0a7ccc 0%, var(--blue) 45%, #005a9a 75%, var(--deep) 100%); }
 
   /* faint rings around the sun, for depth */
-  .rings { position: absolute; left: 50%; top: 1660px; width: 0; height: 0; }
-  .rings i { position: absolute; border: 4px solid rgba(255,255,255,.09); border-radius: 50%; transform: translate(-50%, -50%); }
-  .sun { position: absolute; left: 50%; top: 1660px; width: 1480px; height: 1480px; border-radius: 50%; transform: translate(-50%, -50%);
-    background: radial-gradient(circle at 35% 30%, #ff9a45 0%, var(--orange) 55%, #e0701a 100%); box-shadow: 0 0 0 30px rgba(245,132,38,.18), 0 0 220px rgba(245,132,38,.35); }
+  .rings { position: absolute; left: 50%; top: 1700px; width: 0; height: 0; }
+  .rings i { position: absolute; border: 4px solid rgba(255,255,255,.06); border-radius: 50%; transform: translate(-50%, -50%); }
+  .sun { position: absolute; left: 50%; top: 1700px; width: 1320px; height: 1320px; border-radius: 50%; transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 35% 30%, #ff9a45 0%, var(--orange) 55%, #e0701a 100%); box-shadow: 0 0 0 26px rgba(245,132,38,.16), 0 0 120px rgba(245,132,38,.3); }
 
   /* ---------- header ---------- */
   .brand { position: absolute; left: 132px; top: 120px; display: flex; align-items: center; gap: 36px; }
@@ -26,54 +26,57 @@
   .brand .word { font-size: 236px; font-weight: 800; letter-spacing: -0.065em; line-height: .8; transform: translateY(-8px); }
   .pill { position: absolute; right: 132px; top: 170px; background: var(--orange); color: #fff; font-weight: 800; font-size: 42px; letter-spacing: .14em; padding: 26px 44px; border-radius: 100px; box-shadow: 0 16px 40px rgba(0,0,0,.2); }
 
-  h1 { position: absolute; left: 124px; top: 392px; font-size: 250px; line-height: .9; letter-spacing: -0.052em; font-weight: 900; }
+  h1 { position: absolute; left: 124px; top: 368px; font-size: 244px; line-height: .9; letter-spacing: -0.052em; font-weight: 900; }
   h1 .o { color: var(--orange); }
-  .sub { position: absolute; left: 132px; top: 892px; width: 1980px; font-size: 54px; line-height: 1.28; letter-spacing: -0.02em; font-weight: 500; color: rgba(255,255,255,.88); }
-  .sub b { color: #fff; font-weight: 700; }
+  .market { position: absolute; right: 132px; top: 296px; font-size: 40px; font-weight: 600; color: rgba(255,255,255,.9); letter-spacing: -0.01em; }
+  .market b { font-weight: 900; color: #fff; font-size: 52px; }
+  .sub { position: absolute; left: 132px; top: 840px; width: 2040px; font-size: 62px; line-height: 1.22; letter-spacing: -0.025em; font-weight: 600; color: #fff; text-shadow: 0 4px 24px rgba(0,30,60,.35); }
+  .sub b { color: #ffc38f; font-weight: 800; }
 
   /* ---------- phone fan ---------- */
   .phone { position: absolute; background: #0a1420; border-radius: 80px; padding: 20px; box-shadow: 0 60px 120px rgba(0, 18, 38, .55), 0 0 0 3px rgba(255,255,255,.14) inset; }
   .phone img { display: block; width: 100%; border-radius: 62px; }
-  .p-left  { width: 640px; left: 150px;  top: 1250px; transform: rotate(-9deg); z-index: 2; }
-  .p-right { width: 640px; right: 150px; top: 1250px; transform: rotate(9deg);  z-index: 2; }
-  .p-mid   { width: 780px; left: 762px;  top: 1110px; z-index: 3; }
-  .tagline { position: absolute; z-index: 4; background: #fff; color: var(--navy); font-size: 40px; font-weight: 800; letter-spacing: -0.02em; padding: 18px 32px; border-radius: 100px; box-shadow: 0 20px 40px rgba(0,18,38,.35); white-space: nowrap; }
+  .p-left  { width: 610px; left: 160px;  top: 1250px; transform: rotate(-9deg); z-index: 2; }
+  .p-right { width: 610px; right: 160px; top: 1250px; transform: rotate(9deg);  z-index: 2; }
+  .p-mid   { width: 740px; left: 782px;  top: 1110px; z-index: 3; }
+  .tagline { position: absolute; z-index: 4; background: #fff; color: var(--navy); font-size: 44px; font-weight: 800; letter-spacing: -0.02em; padding: 18px 32px; border-radius: 100px; box-shadow: 0 20px 40px rgba(0,18,38,.35); white-space: nowrap; }
   .tagline span { color: var(--orange); margin-right: 12px; }
-  .t1 { left: 196px; top: 1180px; transform: rotate(-9deg); }
-  .t2 { left: 50%; top: 1052px; transform: translateX(-50%); }
-  .t3 { right: 196px; top: 1180px; transform: rotate(9deg); }
+  .t1 { left: 200px; top: 1176px; transform: rotate(-9deg); }
+  .t2 { left: 50%; top: 1050px; transform: translateX(-50%); }
+  .t3 { right: 200px; top: 1176px; transform: rotate(9deg); }
 
   /* price sticker */
-  .sticker { position: absolute; z-index: 5; right: 146px; top: 1862px; width: 300px; height: 300px; border-radius: 50%; background: var(--navy); color: #fff;
+  .sticker { position: absolute; z-index: 5; right: 140px; top: 1790px; width: 320px; height: 320px; border-radius: 50%; background: var(--navy); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(10deg); box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 10px solid #fff; text-align: center; }
   .sticker b { font-size: 140px; font-weight: 900; letter-spacing: -0.07em; line-height: .85; color: var(--orange); }
-  .sticker span { font-size: 34px; font-weight: 700; line-height: 1.1; margin-top: 8px; }
-  .sticker small { font-size: 26px; font-weight: 600; color: rgba(255,255,255,.75); margin-top: 6px; }
+  .sticker span { font-size: 38px; font-weight: 700; line-height: 1.1; margin-top: 8px; }
+  .sticker small { font-size: 28px; font-weight: 600; color: rgba(255,255,255,.75); margin-top: 6px; }
 
   /* ---------- the follow-up ladder ---------- */
-  .ladder { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2196px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-radius: 100px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,18,38,.35); }
-  .ladder div { padding: 24px 0 24px 56px; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 18px; color: var(--navy); }
-  .ladder small { font-size: 28px; font-weight: 800; letter-spacing: .12em; opacity: .7; }
+  .ladder { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2138px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-radius: 100px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,18,38,.35); }
+  .ladder div { padding: 22px 0 22px 52px; font-size: 46px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 18px; color: var(--navy); }
+  .ladder small { font-size: 32px; font-weight: 800; letter-spacing: .1em; opacity: .75; }
   .ladder div:nth-child(1) { background: #ffffff; }
   .ladder div:nth-child(2) { background: #ffe3c9; }
   .ladder div:nth-child(3) { background: #ffb877; }
   .ladder div:nth-child(4) { background: var(--orange); color: #fff; }
 
   /* ---------- proof row ---------- */
-  .row { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2338px; height: 352px; display: grid; grid-template-columns: 1.14fr .86fr 820px; gap: 36px; }
+  .row { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2276px; height: 424px; display: grid; grid-template-columns: 1fr 1fr 790px; gap: 36px; }
   .card { background: #fff; color: var(--navy); border-radius: 44px; padding: 38px 46px; box-shadow: 0 30px 60px rgba(0,18,38,.35); overflow: hidden; }
-  .card .num { font-size: 116px; font-weight: 900; letter-spacing: -0.07em; line-height: .85; color: var(--orange); }
-  .card p { font-size: 36px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin-top: 14px; }
+  .card .num { font-size: 124px; font-weight: 900; letter-spacing: -0.07em; line-height: .85; color: var(--orange); }
+  .card p { font-size: 44px; line-height: 1.16; font-weight: 600; letter-spacing: -0.025em; margin-top: 16px; }
   .card .mkt { margin-top: 16px; padding-top: 14px; border-top: 3px solid #e3e9ee; font-size: 26px; white-space: nowrap; font-weight: 600; color: #4b5b6a; }
   .card .mkt b { color: var(--blue); }
-  .quote p { font-size: 36px; line-height: 1.2; font-weight: 700; margin-top: 0; }
+  .quote p { font-size: 42px; line-height: 1.17; font-weight: 700; margin-top: 0; }
   .quote p::before { content: "\201C"; color: var(--orange); font-weight: 900; font-size: 120px; line-height: 0; vertical-align: -48px; margin-right: 6px; }
-  .quote .who { font-size: 28px; font-weight: 600; color: #4b5b6a; margin-top: 18px; }
-  .qr { display: flex; align-items: center; gap: 36px; padding: 30px 40px 30px 32px; border: 8px solid var(--orange); }
+  .quote .who { font-size: 34px; font-weight: 600; color: #4b5b6a; margin-top: 18px; }
+  .qr { display: flex; align-items: center; gap: 30px; padding: 26px 34px 26px 30px; border: 8px solid var(--orange); }
+  .qr .code { display: flex; flex-direction: column; align-items: center; flex: none; }
   .qr img { width: 288px; height: 288px; flex: none; } /* 3 in */
-  .qr .cta { font-size: 54px; font-weight: 900; letter-spacing: -0.05em; line-height: .95; }
-  .qr .url { font-size: 36px; white-space: nowrap; font-weight: 700; color: var(--blue); margin-top: 18px; }
-  .qr .free { font-size: 28px; font-weight: 600; color: #4b5b6a; margin-top: 10px; }
+  .qr .cta { font-size: 60px; font-weight: 900; letter-spacing: -0.05em; line-height: .95; }
+  .qr .url { font-size: 38px; white-space: nowrap; font-weight: 800; color: var(--blue); margin-top: 10px; }
+  .qr .free { font-size: 36px; font-weight: 600; color: #4b5b6a; margin-top: 16px; line-height: 1.15; }
 
   .credits { position: absolute; left: 132px; right: 132px; top: 2722px; display: flex; justify-content: space-between; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; }
   .credits .dim { color: rgba(255,255,255,.75); font-weight: 500; }
@@ -93,6 +96,7 @@
     <div class="word">Abate</div>
   </div>
   <div class="pill">FOR NYC RENTERS</div>
+  <div class="market"><b>~1M</b> rent-stabilized NYC apartments</div>
 
   <h1>Stop chasing<br><span class="o">your landlord.</span></h1>
   <p class="sub">Repair still not fixed? Abate writes and times every follow-up, keeps a dated record, and <b>estimates the rent you may be owed back.</b></p>
@@ -117,15 +121,14 @@
     <div class="card">
       <div class="num">12 of 13</div>
       <p>NYC renters we interviewed had never heard of a rent abatement.</p>
-      <div class="mkt">Market: <b>~1M</b> rent-stabilized NYC apartments</div>
     </div>
     <div class="card quote">
       <p>We had green water in our bathroom sink for a week before the landlord even responded.</p>
-      <div class="who">NYC renter · 13 tenant + 1 landlord interviews</div>
+      <div class="who">NYC renter we interviewed</div>
     </div>
     <div class="card qr">
-      <img src="assets/qr.svg" alt="QR code to abate-mu.vercel.app">
-      <div><div class="cta">Scan to<br>start a case</div><div class="url">abate-mu.vercel.app</div><div class="free">2 minutes. No account.</div></div>
+      <div class="code"><img src="assets/qr.svg" alt="QR code to abate-mu.vercel.app"><div class="url">abate-mu.vercel.app</div></div>
+      <div><div class="cta">Scan to start a case</div><div class="free">2 minutes. No account.</div></div>
     </div>
   </section>
 
