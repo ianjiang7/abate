@@ -53,13 +53,15 @@
   .sticker small { font-size: 28px; font-weight: 600; color: rgba(255,255,255,.75); margin-top: 6px; }
 
   /* ---------- the follow-up ladder ---------- */
-  .ladder { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2138px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-radius: 100px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,18,38,.35); }
-  .ladder div { padding: 22px 0 22px 52px; font-size: 46px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 18px; color: var(--navy); }
-  .ladder small { font-size: 32px; font-weight: 800; letter-spacing: .1em; opacity: .75; }
+  .ladder { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2138px; display: grid; grid-template-columns: .82fr .95fr 1.08fr 1.35fr; gap: 0; border-radius: 100px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,18,38,.35); }
+  .ladder div { padding: 22px 0 22px 46px; font-size: 44px; white-space: nowrap; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 18px; color: var(--navy); }
+  .ladder small { font-size: 30px; font-weight: 800; letter-spacing: .1em; opacity: .75; }
   .ladder div:nth-child(1) { background: #ffffff; }
   .ladder div:nth-child(2) { background: #ffe3c9; }
   .ladder div:nth-child(3) { background: #ffb877; }
   .ladder div:nth-child(4) { background: var(--orange); color: #fff; }
+  .ladder .goal { font-weight: 900; padding-left: 40px !important; }
+  .ladder .goal small { opacity: .9; }
 
   /* ---------- proof row ---------- */
   .row { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2276px; height: 424px; display: grid; grid-template-columns: 1fr 1fr 790px; gap: 36px; }
@@ -99,11 +101,11 @@
   <div class="market"><b>~1M</b> rent-stabilized NYC apartments</div>
 
   <h1>Stop chasing<br><span class="o">your landlord.</span></h1>
-  <p class="sub">Repair still not fixed? Abate writes and times every follow-up, keeps a dated record, and <b>estimates the rent you may be owed back.</b></p>
+  <p class="sub">Repair still not fixed? We write and time every letter to your landlord and <b>build your case for rent back.</b></p>
 
   <div class="tagline t1"><span>1</span>See your estimate</div>
   <div class="tagline t2"><span>2</span>Send the letter we write</div>
-  <div class="tagline t3"><span>3</span>Keep the record</div>
+  <div class="tagline t3"><span>3</span>Build your case</div>
   <div class="phone p-left"><img src="assets/screen-estimate.png" alt=""></div>
   <div class="phone p-right"><img src="assets/screen-record.png" alt=""></div>
   <div class="phone p-mid"><img src="assets/screen-letter.png" alt=""></div>
@@ -114,7 +116,7 @@
     <div><small>DAY 0</small>Notice</div>
     <div><small>DAY 3</small>Reminder</div>
     <div><small>DAY 5</small>Formal notice</div>
-    <div><small>DAY 7</small>311 guide</div>
+    <div class="goal"><small>THE GOAL</small>Fixed + rent back</div>
   </div>
 
   <section class="row">
