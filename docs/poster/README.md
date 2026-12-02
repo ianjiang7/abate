@@ -16,7 +16,5 @@ $2,400 rent, a leak and mold reported Nov 6). No real tenant data is shown.
 Where the poster's numbers come from (AGENTS.md and the landing page):
 - 12 of 13: Sprint 1 interviews. Most tenants had never heard of a rent abatement; the one who
   had has lawyer parents.
-- ~1M rent-stabilized apartments: Rent Guidelines Board's Housing Supply Report (1,006,000 units in
-  the 2021 HVS) and the Furman Center (966,000+ registered in 2025, about 42% of NYC rentals).
 - The quote: a Sprint 1 tenant interview.
 - $9 per repair: the price we plan to charge after testing. The first letter is free.
