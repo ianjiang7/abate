@@ -3,117 +3,129 @@
 <head>
 <meta charset="utf-8">
 <title>Abate poster, 24 x 30 in</title>
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
 <style>
-  /* 24 x 30 in at CSS 96 px/in = 2304 x 2880. Keep text and QR >= 1 in (96 px) from every edge. */
+  /* 24 x 30 in at CSS 96 px/in = 2304 x 2880. Text and QR stay >= 1 in (96 px) from every edge. */
   @page { size: 24in 30in; margin: 0; }
-  :root { --blue: #006bb6; --blue-deep: #00508a; --navy: #0b1f33; --orange: #f58426; --paper: #ffffff; --mist: #eaf3fa; }
+  :root { --blue: #006bb6; --deep: #003f6e; --navy: #0b1f33; --orange: #f58426; --cream: #fff4ea; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 2304px; height: 2880px; }
-  body { font-family: "Work Sans", sans-serif; color: var(--navy); background: var(--paper); -webkit-font-smoothing: antialiased; }
-  .poster { position: relative; width: 2304px; height: 2880px; overflow: hidden; background: var(--paper); }
+  body { font-family: "Work Sans", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  .poster { position: relative; width: 2304px; height: 2880px; overflow: hidden;
+    background: radial-gradient(1800px 1400px at 50% 0%, #0a7ccc 0%, var(--blue) 45%, #005a9a 75%, var(--deep) 100%); }
 
-  /* ---------- top: name, one-liner, problem ---------- */
-  .top { position: absolute; left: 132px; right: 132px; top: 128px; }
-  .brand { display: flex; align-items: center; gap: 44px; }
-  .brand svg { width: 226px; height: 226px; flex: none; }
-  .brand .word { font-size: 286px; font-weight: 700; letter-spacing: -0.06em; line-height: .8; color: var(--blue); transform: translateY(-10px); }
-  .brand { position: relative; }
-  .tag { position: absolute; right: 0; top: 0; text-align: right; }
-  .pill { display: inline-block; background: var(--orange); color: #fff; font-weight: 700; font-size: 40px; letter-spacing: .12em; padding: 22px 38px; border-radius: 100px; }
+  /* faint rings around the sun, for depth */
+  .rings { position: absolute; left: 50%; top: 1660px; width: 0; height: 0; }
+  .rings i { position: absolute; border: 4px solid rgba(255,255,255,.09); border-radius: 50%; transform: translate(-50%, -50%); }
+  .sun { position: absolute; left: 50%; top: 1660px; width: 1480px; height: 1480px; border-radius: 50%; transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 35% 30%, #ff9a45 0%, var(--orange) 55%, #e0701a 100%); box-shadow: 0 0 0 30px rgba(245,132,38,.18), 0 0 220px rgba(245,132,38,.35); }
 
-  h1 { margin-top: 84px; font-size: 146px; line-height: .98; letter-spacing: -0.055em; font-weight: 700; }
-  h1 .b { color: var(--blue); }
-  .sub { margin-top: 38px; font-size: 54px; line-height: 1.28; letter-spacing: -0.02em; font-weight: 500; color: #3a4b5c; max-width: 1900px; }
-  .sub strong { color: var(--navy); font-weight: 700; }
+  /* ---------- header ---------- */
+  .brand { position: absolute; left: 132px; top: 120px; display: flex; align-items: center; gap: 36px; }
+  .brand svg { width: 200px; height: 200px; }
+  .brand .word { font-size: 236px; font-weight: 800; letter-spacing: -0.065em; line-height: .8; transform: translateY(-8px); }
+  .pill { position: absolute; right: 132px; top: 170px; background: var(--orange); color: #fff; font-weight: 800; font-size: 42px; letter-spacing: .14em; padding: 26px 44px; border-radius: 100px; box-shadow: 0 16px 40px rgba(0,0,0,.2); }
 
-  /* ---------- the product band ---------- */
-  .band { position: absolute; left: 0; right: 0; top: 1050px; bottom: 0; background: var(--blue); }
-  .band::before { /* big orange arc, echoing the landing page's photo arc */
-    content: ""; position: absolute; width: 3000px; height: 3000px; border-radius: 50%; left: 50%; top: 560px; transform: translateX(-50%);
-    border: 40px solid var(--orange); display: none; }
-  .band::after { content: ""; position: absolute; width: 2840px; height: 2840px; border-radius: 50%; left: 50%; top: 640px; transform: translateX(-50%); background: var(--blue-deep); opacity: .55; }
+  h1 { position: absolute; left: 124px; top: 392px; font-size: 250px; line-height: .9; letter-spacing: -0.052em; font-weight: 900; }
+  h1 .o { color: var(--orange); }
+  .sub { position: absolute; left: 132px; top: 892px; width: 1980px; font-size: 54px; line-height: 1.28; letter-spacing: -0.02em; font-weight: 500; color: rgba(255,255,255,.88); }
+  .sub b { color: #fff; font-weight: 700; }
 
-  .problem { position: absolute; left: 132px; right: 132px; top: 930px; z-index: 3; display: flex; align-items: center; gap: 56px;
-    background: var(--navy); color: #fff; border-radius: 48px; padding: 44px 64px; box-shadow: 0 30px 60px rgba(4, 22, 40, .25); }
-  .problem .num { font-size: 164px; font-weight: 800; letter-spacing: -0.06em; line-height: .85; color: var(--orange); white-space: nowrap; }
-  .problem p { font-size: 52px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; }
-  .problem p em { font-style: normal; font-weight: 700; color: #ffd2ab; }
+  /* ---------- phone fan ---------- */
+  .phone { position: absolute; background: #0a1420; border-radius: 80px; padding: 20px; box-shadow: 0 60px 120px rgba(0, 18, 38, .55), 0 0 0 3px rgba(255,255,255,.14) inset; }
+  .phone img { display: block; width: 100%; border-radius: 62px; }
+  .p-left  { width: 640px; left: 150px;  top: 1250px; transform: rotate(-9deg); z-index: 2; }
+  .p-right { width: 640px; right: 150px; top: 1250px; transform: rotate(9deg);  z-index: 2; }
+  .p-mid   { width: 780px; left: 762px;  top: 1110px; z-index: 3; }
+  .tagline { position: absolute; z-index: 4; background: #fff; color: var(--navy); font-size: 40px; font-weight: 800; letter-spacing: -0.02em; padding: 18px 32px; border-radius: 100px; box-shadow: 0 20px 40px rgba(0,18,38,.35); white-space: nowrap; }
+  .tagline span { color: var(--orange); margin-right: 12px; }
+  .t1 { left: 196px; top: 1180px; transform: rotate(-9deg); }
+  .t2 { left: 50%; top: 1052px; transform: translateX(-50%); }
+  .t3 { right: 196px; top: 1180px; transform: rotate(9deg); }
 
-  .screens { position: absolute; z-index: 2; left: 132px; right: 132px; top: 1240px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 66px; }
-  .step { display: flex; flex-direction: column; }
-  
-  .label { display: flex; align-items: center; gap: 20px; color: #fff; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 30px; white-space: nowrap; }
-  .label span { flex: none; width: 76px; height: 76px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; font-size: 46px; font-weight: 800; color: #fff; }
-  .phone { background: #0c1826; border-radius: 76px; padding: 20px; box-shadow: 0 50px 90px rgba(1, 16, 32, .45), 0 0 0 3px rgba(255,255,255,.16) inset; }
-  .phone img { display: block; width: 100%; border-radius: 58px; }
+  /* price sticker */
+  .sticker { position: absolute; z-index: 5; right: 146px; top: 1862px; width: 300px; height: 300px; border-radius: 50%; background: var(--navy); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(10deg); box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 10px solid #fff; text-align: center; }
+  .sticker b { font-size: 140px; font-weight: 900; letter-spacing: -0.07em; line-height: .85; color: var(--orange); }
+  .sticker span { font-size: 34px; font-weight: 700; line-height: 1.1; margin-top: 8px; }
+  .sticker small { font-size: 26px; font-weight: 600; color: rgba(255,255,255,.75); margin-top: 6px; }
 
-  /* ---------- proof, price, QR ---------- */
-  .bottom { position: absolute; z-index: 3; left: 132px; right: 132px; bottom: 190px; height: 456px; display: grid; grid-template-columns: 1.05fr 1fr 440px; gap: 40px; align-items: stretch; }
-  .card { background: #fff; border-radius: 44px; padding: 40px 50px; box-shadow: 0 30px 60px rgba(1, 16, 32, .28); }
-  .eyebrow { font-size: 30px; font-weight: 700; letter-spacing: .14em; color: var(--blue); text-transform: uppercase; }
-  .big { font-size: 150px; font-weight: 800; letter-spacing: -0.06em; line-height: .95; color: var(--blue); margin-top: 18px; }
-  .card p { font-size: 40px; line-height: 1.25; letter-spacing: -0.01em; margin-top: 14px; font-weight: 500; }
-  .fine { font-size: 26px !important; color: #5b6b7a; margin-top: 18px !important; }
-  .quote { font-size: 42px !important; line-height: 1.2 !important; font-weight: 600 !important; letter-spacing: -0.02em !important; margin-top: 20px !important; }
-  .quote::before { content: "\201C"; display: block; font-size: 110px; line-height: .45; color: var(--orange); font-weight: 800; margin-bottom: 6px; }
-  .who { font-size: 30px !important; color: #5b6b7a; margin-top: 22px !important; }
-  .pricetag { margin-top: 30px; display: flex; flex-direction: column; align-items: flex-end; font-size: 40px; font-weight: 600; color: #3a4b5c; line-height: 1.15; letter-spacing: -0.02em; }
-  .pricetag b { font-size: 76px; font-weight: 800; color: var(--navy); letter-spacing: -0.045em; line-height: 1.05; }
+  /* ---------- the follow-up ladder ---------- */
+  .ladder { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2196px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-radius: 100px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,18,38,.35); }
+  .ladder div { padding: 24px 0 24px 56px; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 18px; color: var(--navy); }
+  .ladder small { font-size: 28px; font-weight: 800; letter-spacing: .12em; opacity: .7; }
+  .ladder div:nth-child(1) { background: #ffffff; }
+  .ladder div:nth-child(2) { background: #ffe3c9; }
+  .ladder div:nth-child(3) { background: #ffb877; }
+  .ladder div:nth-child(4) { background: var(--orange); color: #fff; }
 
-  .qr { background: #fff; border-radius: 44px; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 30px 60px rgba(1, 16, 32, .28); border: 8px solid var(--orange); }
-  .qr .cta { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
-  .qr img { width: 288px; height: 288px; margin: 12px 0 10px; } /* 3 in */
-  .qr .url { font-size: 32px; font-weight: 700; color: var(--blue); letter-spacing: -0.01em; }
+  /* ---------- proof row ---------- */
+  .row { position: absolute; z-index: 4; left: 132px; right: 132px; top: 2338px; height: 352px; display: grid; grid-template-columns: 1.14fr .86fr 820px; gap: 36px; }
+  .card { background: #fff; color: var(--navy); border-radius: 44px; padding: 38px 46px; box-shadow: 0 30px 60px rgba(0,18,38,.35); overflow: hidden; }
+  .card .num { font-size: 116px; font-weight: 900; letter-spacing: -0.07em; line-height: .85; color: var(--orange); }
+  .card p { font-size: 36px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin-top: 14px; }
+  .card .mkt { margin-top: 16px; padding-top: 14px; border-top: 3px solid #e3e9ee; font-size: 26px; white-space: nowrap; font-weight: 600; color: #4b5b6a; }
+  .card .mkt b { color: var(--blue); }
+  .quote p { font-size: 36px; line-height: 1.2; font-weight: 700; margin-top: 0; }
+  .quote p::before { content: "\201C"; color: var(--orange); font-weight: 900; font-size: 120px; line-height: 0; vertical-align: -48px; margin-right: 6px; }
+  .quote .who { font-size: 28px; font-weight: 600; color: #4b5b6a; margin-top: 18px; }
+  .qr { display: flex; align-items: center; gap: 36px; padding: 30px 40px 30px 32px; border: 8px solid var(--orange); }
+  .qr img { width: 288px; height: 288px; flex: none; } /* 3 in */
+  .qr .cta { font-size: 54px; font-weight: 900; letter-spacing: -0.05em; line-height: .95; }
+  .qr .url { font-size: 36px; white-space: nowrap; font-weight: 700; color: var(--blue); margin-top: 18px; }
+  .qr .free { font-size: 28px; font-weight: 600; color: #4b5b6a; margin-top: 10px; }
 
-  .credits { position: absolute; z-index: 3; left: 132px; right: 132px; bottom: 100px; height: 64px; display: flex; align-items: center; justify-content: space-between; color: #fff; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; }
-  .credits .dim { color: rgba(255,255,255,.78); font-weight: 500; }
+  .credits { position: absolute; left: 132px; right: 132px; top: 2722px; display: flex; justify-content: space-between; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; }
+  .credits .dim { color: rgba(255,255,255,.75); font-weight: 500; }
 </style>
 </head>
 <body>
 <div class="poster">
-  <section class="top">
-    <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="9" fill="#006bb6"/>
-        <path d="M8 15.5 16 9l8 6.5V24a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-8.5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-        <path d="m12.5 18.5 2.6 2.6 5-5.6" fill="none" stroke="#f58426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="word">Abate</div>
-      <div class="tag"><span class="pill">FOR NYC RENTERS</span><div class="pricetag"><span>First letter free</span><b>Full plan $29</b><span>per repair</span></div></div>
-    </div>
-    <h1>Landlord won’t fix it?<br><span class="b">Abate does the follow-up.</span></h1>
-    <p class="sub">We write and time every letter to your landlord, keep a dated record, and <strong>estimate the rent you may be owed back.</strong></p>
-  </section>
+  <div class="rings"><i style="width:1820px;height:1820px"></i><i style="width:2200px;height:2200px"></i><i style="width:2620px;height:2620px"></i></div>
+  <div class="sun"></div>
 
-  <div class="band"></div>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#fff"/>
+      <path d="M8 15.5 16 9l8 6.5V24a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-8.5Z" fill="none" stroke="#006bb6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m12.5 18.5 2.6 2.6 5-5.6" fill="none" stroke="#f58426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="word">Abate</div>
+  </div>
+  <div class="pill">FOR NYC RENTERS</div>
 
-  <div class="problem">
-    <div class="num">12 of 13</div>
-    <p>NYC renters we interviewed had <em>never heard of a rent abatement</em>: rent back for repairs left unfixed.</p>
+  <h1>Stop chasing<br><span class="o">your landlord.</span></h1>
+  <p class="sub">Repair still not fixed? Abate writes and times every follow-up, keeps a dated record, and <b>estimates the rent you may be owed back.</b></p>
+
+  <div class="tagline t1"><span>1</span>See your estimate</div>
+  <div class="tagline t2"><span>2</span>Send the letter we write</div>
+  <div class="tagline t3"><span>3</span>Keep the record</div>
+  <div class="phone p-left"><img src="assets/screen-estimate.png" alt=""></div>
+  <div class="phone p-right"><img src="assets/screen-record.png" alt=""></div>
+  <div class="phone p-mid"><img src="assets/screen-letter.png" alt=""></div>
+
+  <div class="sticker"><b>$9</b><span>per repair</span><small>first letter free</small></div>
+
+  <div class="ladder">
+    <div><small>DAY 0</small>Notice</div>
+    <div><small>DAY 3</small>Reminder</div>
+    <div><small>DAY 5</small>Formal notice</div>
+    <div><small>DAY 7</small>311 guide</div>
   </div>
 
-  <section class="screens">
-    <div class="step"><div class="label"><span>1</span>See your estimate</div><div class="phone"><img src="assets/screen-estimate.png" alt=""></div></div>
-    <div class="step"><div class="label"><span>2</span>Send the letter we write</div><div class="phone"><img src="assets/screen-letter.png" alt=""></div></div>
-    <div class="step"><div class="label"><span>3</span>Keep a dated record</div><div class="phone"><img src="assets/screen-record.png" alt=""></div></div>
-  </section>
-
-  <section class="bottom">
+  <section class="row">
     <div class="card">
-      <div class="eyebrow">Tenant result</div>
-      <div class="big">$1,000</div>
-      <p>off a month’s rent for an East Village household living with a broken window and mold.</p>
+      <div class="num">12 of 13</div>
+      <p>NYC renters we interviewed had never heard of a rent abatement.</p>
+      <div class="mkt">Market: <b>~1M</b> rent-stabilized NYC apartments</div>
     </div>
-    <div class="card">
-      <div class="eyebrow">From 13 tenant interviews</div>
-      <p class="quote">We had green water in our bathroom sink for a week before the landlord even responded.</p>
-      <p class="who">NYC renter, Sprint 1 interview</p>
+    <div class="card quote">
+      <p>We had green water in our bathroom sink for a week before the landlord even responded.</p>
+      <div class="who">NYC renter · 13 tenant + 1 landlord interviews</div>
     </div>
-    <div class="qr">
-      <div class="cta">Start a case</div>
+    <div class="card qr">
       <img src="assets/qr.svg" alt="QR code to abate-mu.vercel.app">
-      <div class="url">abate-mu.vercel.app</div>
+      <div><div class="cta">Scan to<br>start a case</div><div class="url">abate-mu.vercel.app</div><div class="free">2 minutes. No account.</div></div>
     </div>
   </section>
 
