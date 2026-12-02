@@ -41,9 +41,7 @@
   .p-mid   { width: 740px; left: 782px;  top: 1110px; z-index: 3; }
   .tagline { position: absolute; z-index: 4; background: #fff; color: var(--navy); font-size: 44px; font-weight: 800; letter-spacing: -0.02em; padding: 18px 32px; border-radius: 100px; box-shadow: 0 20px 40px rgba(0,18,38,.35); white-space: nowrap; }
   .tagline span { color: var(--orange); margin-right: 12px; }
-  .t1 { left: 200px; top: 1176px; transform: rotate(-9deg); }
-  .t2 { left: 50%; top: 1050px; transform: translateX(-50%); }
-  .t3 { right: 200px; top: 1176px; transform: rotate(9deg); }
+  .phone .tagline { left: 50%; top: -76px; transform: translateX(-50%); }
 
   /* price sticker */
   .sticker { position: absolute; z-index: 5; right: 140px; top: 1790px; width: 320px; height: 320px; border-radius: 50%; background: var(--navy); color: #fff;
@@ -102,12 +100,9 @@
   <h1>Stop chasing<br><span class="o">your landlord.</span></h1>
   <p class="sub">Repair still not fixed? We write and time every letter to your landlord and <b>build your case for money back on rent.</b></p>
 
-  <div class="tagline t1"><span>1</span>See your estimate</div>
-  <div class="tagline t2"><span>2</span>Send the letter we write</div>
-  <div class="tagline t3"><span>3</span>Build your case</div>
-  <div class="phone p-left"><img src="assets/screen-estimate.png" alt=""></div>
-  <div class="phone p-right"><img src="assets/screen-record.png" alt=""></div>
-  <div class="phone p-mid"><img src="assets/screen-letter.png" alt=""></div>
+  <div class="phone p-left"><div class="tagline"><span>1</span>See your estimate</div><img src="assets/screen-estimate.png" alt=""></div>
+  <div class="phone p-right"><div class="tagline"><span>3</span>Build your case</div><img src="assets/screen-record.png" alt=""></div>
+  <div class="phone p-mid"><div class="tagline"><span>2</span>Send the letter we write</div><img src="assets/screen-letter.png" alt=""></div>
 
   <div class="sticker"><b>$9</b><span>per repair</span><small>first letter free</small></div>
 
