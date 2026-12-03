@@ -75,28 +75,30 @@ textarea {
   }
 }
 
-/* Tenant-facing palette; the team page retains its existing tokens. */
+/* Tenant-facing palette (Dec 3 editorial refresh, matches the landing page); the team page
+   retains its existing tokens. Paper background, espresso ink, butter tints, tomato accents. */
 .tenant-theme {
-  --color-ink: #006bb6;
-  --color-ink-soft: #00528d;
-  --color-slate: #52606e;
-  --color-periwinkle: #b8d9f2;
-  --color-periwinkle-soft: #e6f2fb;
-  --color-lavender: #eef6fc;
-  --color-mist: #f7fafc;
-  --color-line: #cedce6;
-  --color-steel: #7ca8c8;
-  --brand-mark: #006bb6;
-  --brand-outline: #b8d9f2;
-  --shadow-card: 0 2px 12px rgb(0 70 120 / 0.06);
-  --shadow-lift: 0 10px 35px rgb(0 70 120 / 0.15);
+  --color-ink: #1a1612;
+  --color-ink-soft: #3a3128;
+  --color-slate: #5e554a;
+  --color-periwinkle: #f3cf6b;
+  --color-periwinkle-soft: #f7ebc6;
+  --color-lavender: #efe6d3;
+  --color-mist: #f1eadc;
+  --color-line: #d9ccb4;
+  --color-steel: #b5a68c;
+  --brand-mark: #1a1612;
+  --brand-outline: #f3cf6b;
+  --shadow-card: 0 1px 0 rgb(26 22 18 / 0.06);
+  --shadow-lift: 0 12px 32px -12px rgb(26 22 18 / 0.25);
   min-height: 100dvh;
   background: var(--color-mist);
-  color: #142233;
+  color: #1a1612;
   font-family: var(--font-sans);
 }
-.tenant-theme h1, .tenant-theme h2 { letter-spacing: -.035em; }
-.tenant-theme header { border-bottom: 1px solid var(--color-line); }
-.tenant-theme input[type="checkbox"], .tenant-theme input[type="radio"] { accent-color: #006bb6; }
+.tenant-theme h1, .tenant-theme h2 { letter-spacing: -.045em; }
+.tenant-theme header { border-bottom: 1.5px solid var(--color-ink); }
+.tenant-theme input[type="checkbox"], .tenant-theme input[type="radio"] { accent-color: #e4472b; }
 .tenant-theme .bg-gradient-to-r { background: var(--color-ink); }
 .tenant-theme .status-badge.bg-ink { background: var(--color-periwinkle-soft); color: var(--color-ink); }
+.tenant-theme .bg-white { background: #fbf7ef; }

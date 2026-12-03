@@ -26,10 +26,8 @@ test.afterEach(() => expect(forbidden).toEqual([]));
 async function start(page: Page, choice: "free" | "buy", told = true) {
   await page.addInitScript((id) => localStorage.setItem("abate_price_arm", id), arm.id);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Better days/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Still waiting on repairs/ })).toBeVisible();
   await expect(page.getByText("$1,000", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Pause photo carousel" }).click();
-  await expect(page.getByRole("button", { name: "Play photo carousel" })).toBeVisible();
   await page.screenshot({ path: "test-results/screens/landing-phone.png", fullPage: true });
   await page.screenshot({ path: "test-results/screens/landing-phone-hero.png" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

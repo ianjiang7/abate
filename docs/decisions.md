@@ -454,3 +454,17 @@ pale blue with blue text; selected issues use pale blue surfaces, blue outlines 
 Estimate cards and buttons stay solid blue. Tenant headers, progress indicators and supporting
 colors use blues and neutral borders. Orange remains in the landing page's CTA and decorative accents.
 No changes to layout, fonts, case behavior or team-page styling.
+
+
+## 2026-12-03 — Editorial redesign of the landing page
+
+The team felt the landing page looked generic ("vibe coded") and may have cost clicks; it asked for a
+look in the spirit of the Delta Cafés site featured on Awwwards, with full creative freedom. New design:
+paper background, espresso ink, tomato and butter accents; oversized uppercase headlines with
+Instrument Serif italic accents; a tilted problems ticker; an inline-photo statement; a dark story
+section with a giant $1,000; sticky stacked step cards; ink plan card; giant footer wordmark. Scroll
+reveals use CSS scroll timelines only (no new JS dependency); motion stops under reduced motion. The
+photo carousel is removed. Intake and case pages take the same palette through `.tenant-theme`
+tokens; the team page is unchanged. Copy, disclaimers, pricing, analytics and Google tag scope are
+unchanged, except the hero headline is now "Still waiting on repairs?". Compare click-through to /start
+in PostHog before and after Dec 3.
