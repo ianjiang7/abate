@@ -7,5 +7,5 @@ Downloaded from Unsplash image endpoints on November 17, 2026:
 - placeholder-building.jpg: https://images.unsplash.com/photo-1511818966892-d7d671e672a2
 - placeholder-interior.jpg: https://images.unsplash.com/photo-1449247709967-d4461a6a6103
 
-Replace with client photos cleared for publication. Update the image paths and the "Illustrative
-photo" caption in src/app/(public)/page.tsx as appropriate. Never store private case photos here.
+Replace with client photos cleared for publication. Update the PHOTOS list and placeholder caption
+in src/components/home/photo-carousel.tsx as appropriate. Never store private case photos here.

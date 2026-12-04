@@ -30,9 +30,8 @@ policy, not a legal eligibility test. Once shown, all days from notice remain in
 Research and limitations are in `docs/decisions.md`.
 
 Landing-page placeholders live in `public/images/placeholder-*.jpg`, referenced by
-`src/app/(public)/page.tsx` (hero card and the small inline photos in the "Why Abate" statement).
-Replace them with permission-cleared client images and keep the assets’ documented provenance
-current. The ticker and spinning badge stop under reduced motion.
+`src/components/home/photo-carousel.tsx`. Replace them with permission-cleared client images and
+keep the assets’ documented provenance current. The carousel supports pause and reduced motion.
 
 ## Run it locally
 

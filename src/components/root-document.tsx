@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Work_Sans } from "next/font/google";
+import { Work_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { Analytics } from "@/components/analytics";
 import "@/app/globals.css";
@@ -7,15 +7,6 @@ import "@/app/globals.css";
 const workSans = Work_Sans({
   variable: "--font-work-sans",
   subsets: ["latin"],
-  display: "swap",
-});
-
-// Editorial display face for the public pages' large headlines (italic accents).
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-display-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -31,12 +22,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1A1612",
+  themeColor: "#08014E",
 };
 
 export default function RootDocument({ children, publicPage = false }: { children: React.ReactNode; publicPage?: boolean }) {
   return (
-    <html lang="en" className={`${workSans.variable} ${instrumentSerif.variable} h-full`}>
+    <html lang="en" className={`${workSans.variable} h-full`}>
       <body className="min-h-full bg-mist font-sans text-ink">
         {children}
         {/* PostHog, only when its key is set. Suspense: case and team URLs aren't known while prerendering. */}
