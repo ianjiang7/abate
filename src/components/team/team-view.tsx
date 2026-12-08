@@ -273,7 +273,7 @@ function NoticeSplitPanel({ s, baseline }: { s: NoticeSplit; baseline: number | 
 function PricePanel({ cells }: { cells: PriceCell[] }) {
   return (
     <>
-      <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-slate">Price test · Buy taps by price (nothing is charged)</h3>
+      <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-slate">Plan choices · Includes historical prices (nothing is charged)</h3>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
         {cells.map((c) => (
           <Tile

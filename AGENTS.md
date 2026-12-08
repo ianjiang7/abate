@@ -1,5 +1,12 @@
 # Abate: brief for coding agents
 
+## Pricing update — December 7, 2026
+
+The price experiment has ended. Intake and upgrades offer the fixed $9 one-time plan
+per repair, ignoring past browser assignments. Historical price IDs and initial choices
+remain intact for reporting. Full access continues to unlock free during the pilot;
+there is no payment collection. This supersedes price-test instructions below.
+
 ## Current product update — November 17, 2026
 
 This update supersedes the Sprint 2 sending, plan-access, and estimate-display descriptions below.

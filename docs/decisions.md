@@ -454,3 +454,11 @@ pale blue with blue text; selected issues use pale blue surfaces, blue outlines 
 Estimate cards and buttons stay solid blue. Tenant headers, progress indicators and supporting
 colors use blues and neutral borders. Orange remains in the landing page's CTA and decorative accents.
 No changes to layout, fonts, case behavior or team-page styling.
+
+## Dec 7, 2026 · Finalize the full plan at $9
+
+At Ian’s request, ended randomized pricing and removed browser price assignment.
+Intake and case upgrades now offer $9 one time per repair, including cases that
+originally saw another price. Retired offers and initial choices remain intact for
+historical reporting. Removed price-test disclosures; the pilot still unlocks Full
+without charging, and says so. Payment collection remains outside this change.

@@ -15,12 +15,11 @@ import { Field, Input, MoneyInput, Textarea } from "@/components/ui/field";
 import { trackGoogleSignup } from "@/lib/analytics/google-ads";
 import { track } from "@/lib/analytics/client";
 import type { AddressMatch } from "@/lib/building/types";
-import { stickyPriceArm } from "@/lib/client/price-arm";
 import { resizeImage } from "@/lib/client/resize-image";
 import { useToday } from "@/lib/client/use-today";
 import { estimateAbatement } from "@/lib/domain/estimate";
 import { ISSUE_TYPES, mostSeriousIssue, type IssueTypeId } from "@/lib/domain/issues";
-import { PRICE_COPY, priceArmById, priceEventProps } from "@/lib/domain/pricing";
+import { FULL_PLAN_PRICE, PRICE_COPY, priceArmById, priceEventProps } from "@/lib/domain/pricing";
 
 type Fields = {
   address: string;
@@ -45,7 +44,7 @@ type Fields = {
   sendAuthorized: boolean;
   aiConsent: boolean;
   invite: string;
-  /** The price test (a fake door, nothing is charged): the arm id shown, set when leaving the rent step. */
+  /** The plan choice (a fake door, nothing is charged): the arm id shown, set when leaving the rent step. */
   priceArm: string;
   /** "buy" once they tap Buy (it can't be undone), "free" for the free first letter. */
   priceChoice: "buy" | "free" | "";
@@ -78,7 +77,7 @@ const EMPTY: Fields = {
 type Photo = { id: string; file: File; url: string };
 
 // Nothing that identifies the tenant comes before the estimate: the problem, the dates and the rent
-// come first, then the price test, who sends, and their name and address last.
+// come first, then the plan choice, who sends, and their name and address last.
 // Each step has an id, so code (and the form_step_viewed event) never depends on step numbers.
 const STEPS = [
   { id: "problems", title: "What needs fixing?", subtitle: "About 2 minutes. Nothing is saved until the last step.", fields: ["issueTypes", "issueDescription", "startedOn"] },
@@ -262,7 +261,7 @@ export function StartForm() {
     // Pick the price on the way to the price step, here in the tap and not during render. It's
     // picked once per form fill: Back keeps it, so price_viewed isn't sent twice.
     if (current.id === "rent" && !fields.priceArm) {
-      const picked = stickyPriceArm();
+      const picked = FULL_PLAN_PRICE;
       set("priceArm", picked.id);
       track("price_viewed", priceEventProps(picked));
     }
@@ -301,7 +300,7 @@ export function StartForm() {
       if ((key === "tenantEmail" || key === "sendAuthorized")) continue;
       if (key === "issueDescription" && !fields.issueTypes.includes("other")) continue;
       if (key === "firstReportedOn" && !fields.toldManagement) continue;
-      // The price test: nothing to send before a price was shown or picked.
+      // The plan choice: nothing to send before a price was shown or picked.
       if ((key === "priceArm" || key === "priceChoice") && !value) continue;
       if (key === "toldManagement") {
         fd.append(key, value ? "yes" : "no");
@@ -484,7 +483,7 @@ export function StartForm() {
               </>
             ) : null}
 
-            {/* The price test, a fake door: nothing is ever charged, and there's no checkout or card field. */}
+            {/* The plan choice, a fake door: nothing is ever charged, and there's no checkout or card field. */}
             {current.id === "price" && arm ? (
               <>
                 <Card>

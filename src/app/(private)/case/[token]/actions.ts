@@ -161,6 +161,6 @@ export async function upgradeAction(token: string, _prev: CaseActionState, _form
     const result = await upgradePlan(token);
     if (!result.ok) return result;
     refresh();
-    return { ok: true, message: "This price was a test. Nothing was charged. Your full plan is now unlocked for this pilot." };
+    return { ok: true, message: "Nothing was charged. Your full plan is now unlocked for this pilot." };
   } catch { return FAILED; }
 }

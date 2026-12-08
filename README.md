@@ -106,12 +106,12 @@ or `?test=only` to see only those.
 At the day-7 check-in, ask each tester "How comfortable were you with Abate contacting your
 landlord?" and note the quote.
 
-## Price test
+## Pricing
 
-The start form shows one price for the full follow-up plan, right after the estimate. It's a fake
-door: nothing is ever charged. The prices ("arms"), how often each is shown, and the copy live in
-`src/lib/domain/pricing.ts`. Each browser keeps the price it was given while that price is still
-being tested.
+The full follow-up plan is $9 one time per repair, on both intake and upgrades.
+There is no randomized price assignment or browser price storage. During the pilot,
+Full access still unlocks free, with no checkout or charge. Historical price IDs and
+choices remain available for reporting in `src/lib/domain/pricing.ts`.
 
 - **Ad and partner links** look like `/?utm_source=google&utm_medium=cpc&utm_campaign=nov-price`.
   Use plain lowercase words only (hyphens are fine). Partners use `utm_source=partner-<name>`
@@ -134,16 +134,6 @@ being tested.
   the dashboard's `form_step_viewed` steps should match on `step_id` (`problems`, `told`, `rent`,
   `price`, `sender`, `address`) or the title, not `step`. Events from before the price step went
   live have no `step_id`, so use the title for funnels that reach back past it.
-- **Nov 16 swap (runbook):**
-  1. In `pricing.ts`, set `p9`'s weight to 0 and one of `p49`, `p19` or `p29_fixed` to 1. Change
-     nothing else: never edit an arm's text or reuse its id (add a new arm instead).
-  2. Run `npm test`; it checks the arms.
-  3. Push to `main` (Vercel deploys it).
-  4. Add a PostHog annotation at the deploy time naming the new arms.
-  5. Compare $29 with $9 using a date range that ends at the annotation, and the new arm using
-     one that starts there. A browser that was shown $9 gets a new price the next time it reaches
-     the price step.
-
 ## Deploy
 
 Import the GitHub repo in Vercel, add the same environment variables, including `TEAM_KEY` (Production and Preview;

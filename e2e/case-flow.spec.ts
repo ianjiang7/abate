@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { TEAM_KEY } from "../playwright.config";
-import { PRICE_ARMS, PRICE_COPY } from "../src/lib/domain/pricing";
+import { FULL_PLAN_PRICE, PRICE_COPY } from "../src/lib/domain/pricing";
 
-const arm = PRICE_ARMS.find((a) => a.weight > 0)!;
+const arm = FULL_PLAN_PRICE;
 const text = (page: Page, value: string | RegExp) => page.getByText(value).filter({ visible: true });
 function ago(days: number) { const d = new Date(); d.setDate(d.getDate() - days); return d.toLocaleDateString("en-CA"); }
 const forbidden: string[] = [];
@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(() => expect(forbidden).toEqual([]));
 
 async function start(page: Page, choice: "free" | "buy", told = true) {
-  await page.addInitScript((id) => localStorage.setItem("abate_price_arm", id), arm.id);
+  await page.addInitScript((id) => localStorage.setItem("abate_price_arm", id), "p29");
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Better days/ })).toBeVisible();
   await expect(page.getByText("$1,000", { exact: true })).toBeVisible();
@@ -48,6 +48,7 @@ async function start(page: Page, choice: "free" | "buy", told = true) {
   if (!told) await expect(text(page, "Start with your first letter")).toBeVisible();
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("heading", { name: PRICE_COPY.title })).toBeVisible();
+  await expect(text(page, "$9 one time, for this repair")).toBeVisible();
   if (choice === "buy") {
     await page.getByRole("button", { name: arm.button, exact: true }).click();
     await expect(text(page, PRICE_COPY.bought)).toBeVisible();
@@ -86,6 +87,7 @@ test("free has only first letter and estimate; upgrade persists and unlocks repl
   await expect(page.getByRole("heading", { name: /Next up: reminder/ })).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole("heading", { name: "Your free plan" })).toBeVisible();
+  await expect(text(page, "$9 one time, for this repair")).toBeVisible();
   await page.getByRole("button", { name: "Buy the full plan" }).click();
   await expect(text(page, /Nothing was charged. Your full plan is now unlocked/)).toBeVisible();
   await page.goto(url);

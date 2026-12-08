@@ -108,7 +108,7 @@ export async function CaseView({ params, searchParams }: { params: Promise<{ tok
       <TrackView token={token} next={action.kind === "send" ? action.step : action.kind} />
       {isNew ? <SaveLinkCard token={token} /> : null}
 
-      <PlanCard token={token} full={fullPlan} priceArm={record.priceArm} />
+      <PlanCard token={token} full={fullPlan} />
 
       {showNext ? <NextStepCard
         token={token}
